@@ -1,6 +1,6 @@
 Package: referentiels
 Title: Outils privés d'accès aux référentiels des CEN de B & FC
-Version: 0.1.1
+Version: 0.1.2
 Authors@R: 
     person("Jean-Baptiste", "Fagot", , "jean.baptiste.fagot@cen-franchecomte.org", role = c("aut", "cre"))
 Maintainer: Jean-Baptiste Fagot <jean.baptiste.fagot@cen-franchecomte.org>
@@ -12,11 +12,12 @@ BugReports: https://github.com/cenfc/referentiels/issues
 Depends:
     R (>= 4.1.0)
 Imports:
-    DBI,
     cenbfc,
+    DBI,
     dplyr,
+    ecotools,
+    glue,
     keyring,
-    rgeoapi,
     RPostgreSQL,
     sf,
     tidyverse,
@@ -24,9 +25,8 @@ Imports:
 Suggests: 
     testthat
 Remotes: 
-    cenfc/cenbfc,
-    colinfay/rgeoapi
-Config/roxygen2/version: 8.1.0
+    cenfc/cenbfc
+Config/roxygen2/version: 8.1.1
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)

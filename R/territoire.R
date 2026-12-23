@@ -22,7 +22,6 @@
 
 ##### TODO LIST #####
 # Ajout de l'échelon cantonal
-# Ajout de l'échelon ComCom
 # Problème avec par exemple Poligny -> Poligny + Vaux-sur-Poligny
 #####################
 
@@ -71,21 +70,15 @@ territoire <- function(
     # if(nrow(sortie) == 0){warning("Aucun résultat")}
   }
   
-  #### ComCom ####
+  #### EPCI ####
   if(echelle == "EPCI"){
-    stop("Traitement des EPCI à développer en les ajoutant aux communes")
-    # dbD <- BDD.ouverture("Data")
-    # communes <- sf::st_read(dbD, query = "SELECT * FROM fd_referentiels.topographie_communes WHERE (tpcomm_departement_insee = '39');")
-    # DBI::dbDisconnect(dbD)
-    # if(Liste == F){
-    #   if(class(territoire) != "character"){stop("Liste de territoires pas au bon format")}
-    # }
-    # if(Liste == T){
-    #   #territoire <- select.list(sort(communes$tpcomm_commune_libelle), multiple = T) # Liste directement dans R, avec sélection par numéro
-    #   territoire <- tcltk::tk_select.list(sort(communes$tpcomm_commune_libelle), multiple = T) # Pour avoir un menu qui s'ouvre
-    # }
-    # sortie <- communes %>% mutate(nometcode = paste0(tpcomm_commune_libelle, " - ", tpcomm_commune_insee)) %>% filter(grepl(paste(territoire,collapse="|"), nometcode)) %>% select(-nometcode)
-    # if(nrow(sortie) == 0){warning("Aucun résultat")}
+    db_r <- bdd.connexion("referentiels", "193.108.54.245", 5432, session_utilisateur(), keyring::key_get("referentiels", session_utilisateur()))
+    motifs <- paste0("%", territoire, "%")
+    sortie <- 
+      sf::st_read(db_r, query = glue_sql("SELECT * FROM wfs.vm_epci_fc
+     WHERE nom ILIKE ANY (ARRAY[{motifs*}]);", .con = db_r))
+    if(nrow(sortie) == 0){warning("Aucun résultat")}
+    dbDisconnect(db_r)
   }
   
   #### Département ####

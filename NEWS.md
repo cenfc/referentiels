@@ -1,5 +1,9 @@
 # NEWS - referentiels
 
+## 0.1.2 - 2026-12-23
+### Correction
+- `territoire` : ajout du traitement des `EPCI`
+
 ## 0.1.1 - 2026-11-18
 ### Correction
 - modification de l'adressage de la dépendance à cenfc/cenbfc
